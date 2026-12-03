@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reaper Scrapper — Web Page Audit Tool</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">Reaper <span class="logo-accent">Scrapper</span></span>
+        </div>
+        <div class="header-subtitle">Web Page Audit Tool</div>
+      </div>
+    </header>
+
+    <!-- Audit Form -->
+    <main class="main">
+      <section class="audit-form-section">
+        <h1 class="section-title">Audit Any Web Page</h1>
+        <p class="section-desc">Analyze SEO, performance, accessibility, security, links, and mobile friendliness.</p>
+
+        <form id="auditForm" class="audit-form">
+          <div class="input-group">
+            <input
+              type="text"
+              id="urlInput"
+              class="url-input"
+              placeholder="https://www.airbnb.com"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button type="submit" class="audit-btn" id="auditBtn">
+              <span id="btnText">Audit Page</span>
+              <span id="btnSpinner" class="btn-spinner hidden">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="31.4" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" dur="0.8s" repeatCount="indefinite" from="0 12 12" to="360 12 12"/></circle></svg>
+              </span>
+            </button>
+          </div>
+          <div id="formError" class="form-error hidden"></div>
+        </form>
+      </section>
+
+      <!-- Progress -->
+      <section id="progressSection" class="progress-section hidden">
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <p class="progress-label" id="progressLabel">Fetching page…</p>
+      </section>
+
+      <!-- Results -->
+      <section id="results" class="results-section hidden">
+        <!-- Overall Score -->
+        <div class="overall-score-card" id="overallScoreCard">
+          <div class="overall-score-circle" id="overallCircle">
+            <svg viewBox="0 0 120 120" class="score-ring">
+              <circle cx="60" cy="60" r="52" class="ring-bg" />
+              <circle cx="60" cy="60" r="52" class="ring-fill" id="ringFill" />
+            </svg>
+            <div class="score-inner">
+              <span class="score-number" id="overallNumber">--</span>
+              <span class="score-label">Overall</span>
+            </div>
+          </div>
+          <div class="overall-meta">
+            <h2 id="overallTitle">Page Audit Complete</h2>
+            <p id="auditedUrl" class="audited-url"></p>
+            <div class="overall-stats" id="overallStats"></div>
+            <button class="export-btn" id="exportBtn">
+              ↓ Export JSON
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Cards Grid -->
+        <div class="categories-grid" id="categoriesGrid"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Reaper Scrapper v1.0 · Built for real web audits · <a href="https://github.com/ISNTX/reaper-scrapper-" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
